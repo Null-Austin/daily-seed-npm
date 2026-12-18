@@ -161,6 +161,9 @@ npm run typecheck
 
 MIT
 
+## Contributors
+Please make sure to push to the primary repo @ [codeberg](https://codeberg.org/Austinsdk/dailyseed/)
+
 <p align="right">
   <a href="#readme-top">Back to top</a>
 </p>
