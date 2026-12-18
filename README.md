@@ -10,7 +10,7 @@
   <a href="https://www.npmjs.com/package/daily-seed">
     <img alt="NPM package" src="https://img.shields.io/npm/v/daily-seed?style=plastic&logo=npm&label=NPM">
   </a>
-  <a href="https://github.com/null-austin/dailyseed">
+  <a href="https://github.com/null-austin/daily-seed-npm">
     <img alt="GitHub repository" src="https://img.shields.io/badge/GitHub-dailyseed-181717?style=plastic&logo=github">
   </a>
   <a href="https://codeberg.org/austinsdk/dailyseed">
