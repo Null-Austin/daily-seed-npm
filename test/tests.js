@@ -1,0 +1,31 @@
+import { getDate, hashString, setForcedDate } from "../src/index.js"
+
+class Log {
+  constructor(m){
+    this.m = m
+    console.log("\n---\n")
+  }
+  log = (...str)=>{
+    console.log(`[${this.m}]`, ...str);
+  }
+}
+
+let log;
+
+(async ()=>{
+  await (async () => {
+    log = new Log("Test 1 / Hashing").log;
+    log(`Hashing "Hello, World!":"${await hashString("Hello, World!")}"`);
+  })();
+
+  await (async () => {
+    log = new Log("Test 2 / Dates").log;
+    // Local date
+    log(`Local date: "${await getDate(false)}"`);
+    // Global date
+    log(`Global date: "${await getDate(true)}"`);
+    // Forced date
+    setForcedDate(new Date("2024-01-01T00:00:00Z"));
+    log(`Forced date: "${await getDate(false)}"`);
+  })();
+})()

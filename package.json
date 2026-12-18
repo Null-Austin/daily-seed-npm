@@ -22,5 +22,11 @@
     "seed",
     "deterministic",
     "timezone"
-  ]
+  ],
+  "dependencies": {
+    "xxhash-wasm": "^1.1.0"
+  },
+  "scripts": {
+    "test": "node ./test/tests.js"
+  }
 }
