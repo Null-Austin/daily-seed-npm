@@ -14,6 +14,6 @@ export interface TimeAPIResponse {
 
 export let forcedDate: Date | null;
 
-export function setForcedDate(date: Date): void;
+export function setForcedDate(date: Date | null): void;
 export function hashString(str: string): Promise<string>;
 export function getDate(global?: boolean): Promise<string | Date>;

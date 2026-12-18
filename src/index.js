@@ -19,7 +19,7 @@ function chicagoDateKey(date) {
   }).format(date);
 }
 
-/** @param {Date} date @returns {void} */
+/** @param {Date | null} date @returns {void} */
 export function setForcedDate(date) {
   forcedDate = date;
 }
