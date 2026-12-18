@@ -1,9 +1,15 @@
 import xxhash from "xxhash-wasm";
 
+/** @type {Date | null} */
 export let forcedDate = null;
+
+/** @type {import("./types.d.ts").TimeCache["date"]} */
 let cachedGlobalDate = null;
+
+/** @type {import("./types.d.ts").TimeCache["cachedAt"]} */
 let cachedGlobalAt = null;
 
+/** @param {Date} date @returns {string} */
 function chicagoDateKey(date) {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Chicago",
@@ -13,16 +19,19 @@ function chicagoDateKey(date) {
   }).format(date);
 }
 
+/** @param {Date} date @returns {void} */
 export function setForcedDate(date) {
   forcedDate = date;
 }
 
+/** @param {string} str @returns {Promise<string>} */
 export async function hashString(str) {
   const hasher = await xxhash();
   const hash = hasher.h64ToString(str);
   return hash;
 }
 
+/** @param {boolean} [global=true] @returns {Promise<string | Date>} */
 export async function getDate(global = true) {
   let _case = global ? 1 : 0
   if (forcedDate) _case = 2
@@ -38,7 +47,7 @@ export async function getDate(global = true) {
     }
     case 1: { // Global time, request API (cache)
       const now = Date.now();
-      if (cachedGlobalDate) {
+      if (cachedGlobalDate && cachedGlobalAt !== null) {
         const adjustedDate = new Date(cachedGlobalDate.getTime() + now - cachedGlobalAt);
         if (chicagoDateKey(adjustedDate) === chicagoDateKey(cachedGlobalDate)) {
           return adjustedDate;
@@ -50,6 +59,7 @@ export async function getDate(global = true) {
         "https://worldtimeapi.org/api/timezone/America/Chicago"
       ];
 
+      /** @param {string} url @returns {Promise<Date | null>} */
       async function getSource(url) {
         try {
           const response = await fetch(url);
@@ -81,13 +91,14 @@ export async function getDate(global = true) {
         }
       }
 
-      if (cachedGlobalDate) {
+      if (cachedGlobalDate && cachedGlobalAt !== null) {
         return new Date(cachedGlobalDate.getTime() + Date.now() - cachedGlobalAt);
       }
 
       return getDate(false);
     }
     case 2: { // fakes a date lol
+      if (!forcedDate) return getDate(false);
       const cst = new Intl.DateTimeFormat("en-US", {
         timeZone: "America/Chicago",
         dateStyle: "full",
@@ -95,5 +106,7 @@ export async function getDate(global = true) {
       }).format(forcedDate);
       return cst;
     }
+    default:
+      return getDate(false);
   }
 }

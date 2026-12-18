@@ -1,15 +1,20 @@
 import { getDate, hashString, setForcedDate } from "../src/index.js"
 
 class Log {
+  /** @param {string} m */
   constructor(m){
+    /** @type {string} */
     this.m = m
     console.log("\n---\n")
   }
+
+  /** @type {(...str: unknown[]) => void} */
   log = (...str)=>{
     console.log(`[${this.m}]`, ...str);
   }
 }
 
+/** @type {((...str: unknown[]) => void) | undefined} */
 let log;
 
 (async ()=>{

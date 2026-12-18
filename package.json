@@ -4,8 +4,12 @@
   "description": "Deterministic daily hashes with timezone support",
   "type": "module",
   "main": "./src/index.js",
+  "types": "./src/types.d.ts",
   "exports": {
-    ".": "./src/index.js"
+    ".": {
+      "types": "./src/types.d.ts",
+      "default": "./src/index.js"
+    }
   },
   "engines": {
     "node": ">=18"
@@ -27,6 +31,7 @@
     "xxhash-wasm": "^1.1.0"
   },
   "scripts": {
-    "test": "node ./test/tests.js"
+    "test": "node ./test/tests.js",
+    "typecheck": "tsc --project jsconfig.json"
   }
 }
